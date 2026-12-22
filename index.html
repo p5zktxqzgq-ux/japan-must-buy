@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fbfaf7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>日本必買購物清單｜2024–2026 聲量評鑑・雙幣標價・收藏清單</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <h1>日本必買購物清單</h1>
+        <p class="summary-line" id="headerSummary">
+          載入商品資料中…
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="shareBtn" title="分享給朋友">分享</button>
+        <button type="button" class="btn" id="openWishlistBtn">
+          <span aria-hidden="true">♥</span>
+          <span>我的收藏清單</span>
+          <span class="count-badge num" id="wishlistBadge">0</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="openAddBtn">新增商品</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 兩層分類與子目錄 -->
+    <nav class="cat-nav" aria-label="商品分類與子目錄">
+      <div class="cat-row" id="primaryCats"></div>
+      <div class="subcat-wrap" id="subcatBar" hidden></div>
+    </nav>
+
+    <!-- 篩選與搜尋工具列 -->
+    <section class="tools" aria-label="篩選與搜尋">
+      <div class="tools-grid">
+        <div class="field">
+          <label for="searchInput">搜尋商品 / 品牌 / 通路</label>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="例如：腮紅、面膜、起司、吹風機、唐吉訶德"
+          />
+        </div>
+        <div class="field">
+          <label for="brandFilter">品牌</label>
+          <select id="brandFilter"></select>
+        </div>
+        <div class="field">
+          <label for="ratingFilter">推薦指數（依聲量分級）</label>
+          <select id="ratingFilter">
+            <option value="all">全部星等</option>
+            <option value="5">★★★★★ 殿堂爆紅（5 顆星）</option>
+            <option value="4">★★★★ 以上（高聲量熱推）</option>
+            <option value="3">★★★ 口碑隱藏版（3 顆星）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tools-bottom">
+        <div class="segs" role="tablist" aria-label="顯示範圍">
+          <button type="button" class="seg-btn active" data-scope="all">全部商品</button>
+          <button type="button" class="seg-btn" data-scope="threads">Threads 爆推</button>
+          <button type="button" class="seg-btn" data-scope="fav">已收藏</button>
+          <button type="button" class="seg-btn" data-scope="unbought">收藏・未買</button>
+          <button type="button" class="seg-btn" data-scope="bought">收藏・已買</button>
+        </div>
+        <div class="segs" role="tablist" aria-label="排列方式">
+          <button type="button" class="seg-btn active" data-sort="rating">依推薦星等</button>
+          <button type="button" class="seg-btn" data-sort="category">依分類排</button>
+          <button type="button" class="seg-btn" data-sort="brand">依品牌排</button>
+          <button type="button" class="seg-btn" data-sort="price_asc">價格低→高</button>
+          <button type="button" class="seg-btn" data-sort="price_desc">價格高→低</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="legend-row">
+      <div class="legend-items">
+        <span><span class="star-glyph">★★★★★</span> <strong>殿堂爆紅</strong>（全網霸榜）</span>
+        <span><span class="star-glyph">★★★★</span><span class="star-glyph empty">★</span> <strong>高聲量熱推</strong>（社群常客）</span>
+        <span><span class="star-glyph">★★★</span><span class="star-glyph empty">★★</span> <strong>口碑隱藏版</strong>（內行私藏）</span>
+      </div>
+      <span class="num" id="resultCount"></span>
+    </div>
+
+    <ul class="grid" id="productGrid" aria-live="polite"></ul>
+    <div class="load-more-bar" id="loadMoreBar" hidden>
+      <span class="num" id="loadMoreInfo"></span>
+      <div class="load-more-actions">
+        <button type="button" class="btn btn-primary" id="loadMoreBtn">載入更多 (+60)</button>
+        <button type="button" class="btn" id="showAllBtn">顯示全部</button>
+      </div>
+    </div>
+    <div class="empty-state" id="emptyState" hidden>
+      <p>找不到符合條件的商品。</p>
+      <button type="button" class="btn" id="resetFiltersBtn">重設篩選條件</button>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="rateSection">
+    <div class="container">
+      <div class="footer-rate">
+        <label for="rateInput">匯率換算：1 日圓約等於</label>
+        <input type="number" id="rateInput" step="0.001" min="0.05" max="1" class="num" />
+        <span>台幣（調整後所有商品日幣 / 台幣價格即時重算）</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="resetRateBtn">恢復預設 0.208</button>
+      </div>
+      <p class="footer-note">
+        資料來源彙整自近三年（2024–2026）@cosme 大賞與殿堂賞、Dcard、Threads、PTT、樂吃購！日本、唐吉訶德熱銷榜與 LDK 評比。價格為日本當地含稅或免稅參考價，實際售價依店鋪與優惠券為準。提醒：藥品與保健食品請留意台灣海關限量規定（非處方藥每種最多 12 瓶，合計不超過 36 瓶）。
+      </p>
+
+      <details class="transfer-box">
+        <summary>搬到另一台裝置 / 備份收藏清單（JSON 匯出・匯入）</summary>
+        <div class="transfer-inner">
+          <textarea id="backupJson" aria-label="備份 JSON 資料"></textarea>
+          <div class="transfer-actions">
+            <button type="button" class="btn btn-sm" id="copyBackupBtn">複製備份資料</button>
+            <button type="button" class="btn btn-sm btn-primary" id="applyBackupBtn">套用匯入</button>
+            <button type="button" class="btn btn-sm btn-danger" id="resetAllBtn">清除所有自訂與收藏</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <!-- 商品詳情 Dialog -->
+  <dialog class="modal" id="detailModal" aria-labelledby="detailTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="detailTitle"></h2>
+        <p class="modal-sub" id="detailSub"></p>
+      </div>
+      <button type="button" class="btn btn-sm" id="closeDetailBtn">關閉</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn btn-sm" id="prevItemBtn">上一款</button>
+        <span class="num" id="detailPager" style="font-size:12.5px;color:var(--muted);"></span>
+        <button type="button" class="btn btn-sm" id="nextItemBtn">下一款</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-sm" id="editFromDetailBtn">編輯商品</button>
+        <button type="button" class="btn btn-sm btn-primary" id="detailFavActionBtn"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 新增 / 編輯商品 Dialog -->
+  <dialog class="modal modal-form" id="formModal" aria-labelledby="formTitle">
+    <form id="productForm">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="formTitle">新增商品</h2>
+          <p class="modal-sub">填寫日圓單價後會自動換算台幣價格</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="closeFormBtn">關閉</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">商品名稱 *</label>
+            <input id="fName" required placeholder="例：限定色唇膏" />
+          </div>
+          <div class="field">
+            <label for="fJpName">日文名稱（選填）</label>
+            <input id="fJpName" placeholder="例：リップモンスター" />
+          </div>
+          <div class="field">
+            <label for="fBrand">品牌 *</label>
+            <input id="fBrand" required placeholder="例：KATE" />
+          </div>
+          <div class="field">
+            <label for="fPrice">日圓單價 (¥) *</label>
+            <input id="fPrice" type="number" min="1" step="1" required class="num" placeholder="1540" />
+            <span class="twd-preview num" id="fTwdPreview"></span>
+          </div>
+          <div class="field">
+            <label for="fCat">主分類 *</label>
+            <select id="fCat" required></select>
+          </div>
+          <div class="field">
+            <label for="fSubcat">子目錄 *</label>
+            <select id="fSubcat" required></select>
+          </div>
+          <div class="field">
+            <label>推薦指數（最多 5 顆星）*</label>
+            <div class="star-picker" id="fStarPicker" role="radiogroup" aria-label="推薦星等"></div>
+          </div>
+          <div class="field">
+            <label for="fYearTag">話題年份標籤</label>
+            <input id="fYearTag" placeholder="例：2026 話題新品" />
+          </div>
+          <div class="field span-2">
+            <label for="fStore">哪裡買 *</label>
+            <input id="fStore" required placeholder="例：松本清 / LOFT / 唐吉訶德" />
+          </div>
+          <div class="field span-2">
+            <label for="fDesc">商品特色 / 備註</label>
+            <textarea id="fDesc" placeholder="紀錄色號、膚質心得或託買對象"></textarea>
+          </div>
+          <div class="field span-2">
+            <label for="fProductUrl">商品網站連結 URL（點擊照片後前往）</label>
+            <input id="fProductUrl" type="url" placeholder="https://..." />
+          </div>
+          <div class="field span-2">
+            <label for="fImageUrl">商品圖片連結 URL（選填，留白會自動使用極簡插圖）</label>
+            <input id="fImageUrl" type="url" placeholder="https://..." />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm btn-danger" id="deleteProductBtn" hidden>刪除商品</button>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button type="button" class="btn btn-sm" id="cancelFormBtn">取消</button>
+          <button type="submit" class="btn btn-sm btn-primary">儲存</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 快速指定收藏清單 Dialog -->
+  <dialog class="modal modal-assign" id="assignModal" aria-labelledby="assignTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="assignTitle">收藏到哪些清單？</h2>
+        <p class="modal-sub" id="assignSub"></p>
+      </div>
+      <button type="button" class="btn btn-sm" id="closeAssignBtn">完成</button>
+    </div>
+    <div class="modal-body" id="assignBody"></div>
+  </dialog>
+
+  <!-- 我的收藏清單 Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="wishlistDrawer" aria-label="我的收藏清單" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>我的收藏清單</h2>
+      <button type="button" class="btn btn-sm" id="closeWishlistBtn">關閉</button>
+    </div>
+    <div class="drawer-controls">
+      <div class="drawer-list-tabs" id="wishlistTabs"></div>
+      <div class="default-target-row">
+        <label for="defaultListSelect">點愛心時預設加入：</label>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select id="defaultListSelect"></select>
+          <button type="button" class="btn btn-sm" id="renameListBtn" title="重新命名目前清單" hidden>改名</button>
+          <button type="button" class="btn btn-sm btn-danger" id="deleteListBtn" title="刪除目前清單" hidden>刪除</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-summary" id="wishlistSummary"></div>
+    <div class="drawer-body" id="wishlistBody"></div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-sm" id="newListBtn">+ 新增清單</button>
+      <button type="button" class="btn btn-sm btn-primary" id="copyListTextBtn">複製清單文字</button>
+    </div>
+  </aside>
+
+  <!-- Toast 通知 -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" class="toast-btn" id="toastAction" hidden>變更清單</button>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./data_extra.js"></script>
+  <script src="./art.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
