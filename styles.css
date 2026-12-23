@@ -963,6 +963,29 @@ dialog.modal-form {
   letter-spacing: 0.02em;
 }
 
+.src-badge {
+  font-size: 10.5px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.src-badge.xhs {
+  background: #f7ecec;
+  color: var(--accent);
+  border-color: #e6c6c9;
+}
+
+.src-badge.ig {
+  background: #f3eff5;
+  color: #5b4566;
+  border-color: #dcd0e0;
+}
+
 .load-more-bar {
   margin: 24px auto 4px;
   padding: 16px 20px;
@@ -1583,11 +1606,31 @@ dialog.modal-assign {
   }
 
   .tools {
-    padding: 12px;
+    padding: 10px;
   }
 
   .tools-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: 6px;
+  }
+
+  .tools-grid .field {
+    min-width: 0;
+  }
+
+  .tools-grid .field label {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tools-grid .field input,
+  .tools-grid .field select {
+    height: 32px;
+    padding: 0 6px;
+    font-size: 12px;
+    min-width: 0;
   }
 
   .segs {
