@@ -1,6 +1,6 @@
 # 日本必買購物清單
 
-2024–2026 日本必買 **1,560 件** 精選商品（含 **便利商店大推 60 件**：7-ELEVEN／LAWSON／FamilyMart 限定與三大超商必買），整理自 `@cosme` 大賞／殿堂賞、Threads、Dcard、PTT、樂吃購！日本、唐吉訶德與各大官方品牌／藥妝來源。
+2024–2026 日本必買 **2,060 件** 精選商品（含 **便利商店大推**、Threads、IG、小紅書與日本當地人推薦），整理自 `@cosme` 大賞／LDK／LIPS、Threads、IG、小紅書、Dcard、PTT、樂吃購！日本、唐吉訶德與各大官方品牌／藥妝來源。
 
 ## 線上使用網址
 - https://p5zktxqzgq-ux.github.io/japan-must-buy/
