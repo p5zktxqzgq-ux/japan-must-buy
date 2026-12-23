@@ -539,25 +539,6 @@ main.container {
   color: #ffffff;
 }
 
-.year-badge {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 2;
-  max-width: calc(100% - 50px);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: rgba(251, 250, 247, 0.92);
-  border: 1px solid rgba(220, 214, 204, 0.9);
-  font-size: 10.5px;
-  color: var(--muted);
-  font-weight: 500;
-  pointer-events: none;
-}
-
 .fav-btn {
   position: absolute;
   top: 8px;
@@ -932,60 +913,6 @@ dialog.modal-form {
   color: #ffffff;
 }
 
-.detail-threads-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.detail-threads-btn:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
-}
-
-.threads-badge {
-  font-size: 10.5px;
-  padding: 0 5px;
-  border-radius: 3px;
-  background: #3b3733;
-  color: #fbfaf7;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.src-badge {
-  font-size: 10.5px;
-  padding: 0 5px;
-  border-radius: 3px;
-  background: var(--surface-soft);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.src-badge.xhs {
-  background: #f7ecec;
-  color: var(--accent);
-  border-color: #e6c6c9;
-}
-
-.src-badge.ig {
-  background: #f3eff5;
-  color: #5b4566;
-  border-color: #dcd0e0;
-}
-
 .load-more-bar {
   margin: 24px auto 4px;
   padding: 16px 20px;
@@ -1051,35 +978,6 @@ dialog.modal-form {
 .detail-price-box .price-twd {
   font-size: 14.5px;
   color: var(--muted);
-}
-
-.buzz-box {
-  margin: 12px 0;
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  background: #faf5e8;
-  border: 1px solid #eadbb7;
-  font-size: 13px;
-}
-
-.buzz-box strong {
-  color: #8f5c11;
-}
-
-.buzz-sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 6px;
-}
-
-.buzz-source {
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: #fff;
-  border: 1px solid #e5d4ab;
-  color: #7c561a;
 }
 
 .variant-section {
