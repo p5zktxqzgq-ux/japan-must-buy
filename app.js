@@ -961,7 +961,7 @@
   document.getElementById('shareBtn').addEventListener('click', async () => {
     const shareData = {
       title: '日本必買購物清單',
-      text: '日本必買 2,060 件購物清單（含便利商店大推、Threads／IG／小紅書／日本在地推薦與雙幣標價）',
+      text: '日本必買 3,060 件購物清單（含便利商店大推、Threads／IG／小紅書／日本在地推薦與雙幣標價）',
       url: location.href,
     };
     if (navigator.share) {
