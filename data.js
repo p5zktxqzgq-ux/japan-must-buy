@@ -22,12 +22,13 @@
   const CATEGORIES = [
     {
       id: 'konbini',
-      name: '便利商店大推',
+      name: '便利商店推薦',
       subcategories: [
-        { id: 'seven', name: '7-ELEVEN 限定' },
-        { id: 'lawson', name: 'LAWSON 限定' },
-        { id: 'familymart', name: 'FamilyMart 全家限定' },
-        { id: 'konbini_all', name: '三大超商共通' },
+        { id: 'kb_sweets', name: '甜點・冰品' },
+        { id: 'kb_drinks', name: '飲料・咖啡酒類' },
+        { id: 'kb_hotfood', name: '熟食・麵包・泡麵' },
+        { id: 'kb_snacks', name: '零食・餅乾・糖果' },
+        { id: 'kb_beauty_life', name: '超商美妝・生活小物' },
       ],
     },
     {
