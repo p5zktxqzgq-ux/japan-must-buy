@@ -21,6 +21,16 @@
 
   const CATEGORIES = [
     {
+      id: 'konbini',
+      name: '便利商店大推',
+      subcategories: [
+        { id: 'seven', name: '7-ELEVEN 限定' },
+        { id: 'lawson', name: 'LAWSON 限定' },
+        { id: 'familymart', name: 'FamilyMart 全家限定' },
+        { id: 'konbini_all', name: '三大超商共通' },
+      ],
+    },
+    {
       id: 'makeup',
       name: '彩妝',
       subcategories: [
