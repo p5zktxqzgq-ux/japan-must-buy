@@ -142,6 +142,29 @@
     return Array.isArray(p.buzzSources) && p.buzzSources.some((s) => String(s).includes('Threads'));
   }
 
+  function isIgXhs(p) {
+    return Array.isArray(p.buzzSources) && p.buzzSources.some((s) => {
+      const t = String(s);
+      return t.includes('IG') || t.includes('小紅書');
+    });
+  }
+
+  function isJpLocal(p) {
+    return Array.isArray(p.buzzSources) && p.buzzSources.some((s) => {
+      const t = String(s);
+      return t.includes('日本當地人推') || t.includes('LDK') || t.includes('LIPS') || t.includes('@cosme');
+    });
+  }
+
+  function sourceBadgeHtml(p) {
+    const arr = Array.isArray(p.buzzSources) ? p.buzzSources.map((s) => String(s)) : [];
+    if (arr.some((s) => s.includes('小紅書'))) return '<span class="src-badge xhs">小紅書</span>';
+    if (arr.some((s) => s.includes('IG'))) return '<span class="src-badge ig">IG</span>';
+    if (arr.some((s) => s.includes('Threads'))) return '<span class="threads-badge">Threads</span>';
+    if (arr.some((s) => s.includes('日本當地人推') || s.includes('LDK') || s.includes('LIPS'))) return '<span class="src-badge">日本在地</span>';
+    return '';
+  }
+
   // ===== Catalog helpers =====
   function getAllProducts() {
     const deleted = new Set(state.deletedIds);
@@ -161,6 +184,8 @@
     const fav = isFavorited(p.id);
     const bought = !!(state.favorites[p.id] && state.favorites[p.id].bought);
     if (ui.scope === 'threads') return isThreadsViral(p);
+    if (ui.scope === 'ig_xhs') return isIgXhs(p);
+    if (ui.scope === 'jp_local') return isJpLocal(p);
     if (ui.scope === 'fav') return fav;
     if (ui.scope === 'unbought') return fav && !bought;
     if (ui.scope === 'bought') return fav && bought;
@@ -455,7 +480,7 @@
             <div class="mt">${esc(p.brand)} · ${esc(sub.name)}</div>
             <div class="stars-row" title="推薦指數 ${p.rating} / 5 顆星">
               ${starsHtml(p.rating)}
-              ${isThreadsViral(p) ? '<span class="threads-badge">Threads</span>' : ''}
+              ${sourceBadgeHtml(p)}
             </div>
             <div class="prices">
               <span class="price-jpy num">${fmtJpy(unitPrice)}</span>
@@ -936,7 +961,7 @@
   document.getElementById('shareBtn').addEventListener('click', async () => {
     const shareData = {
       title: '日本必買購物清單',
-      text: '日本必買 1,560 件購物清單（含便利商店大推 7-11／LAWSON／全家限定、Threads 爆推與日幣/台幣雙幣標價）',
+      text: '日本必買 2,060 件購物清單（含便利商店大推、Threads／IG／小紅書／日本在地推薦與雙幣標價）',
       url: location.href,
     };
     if (navigator.share) {
