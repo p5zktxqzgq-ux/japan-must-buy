@@ -1,6 +1,6 @@
 # 日本必買購物清單
 
-2024–2026 日本必買 **500 件** 精選商品（含 **332 件 Threads 爆紅推薦**），整理自 `@cosme` 大賞／殿堂賞、Threads、Dcard、PTT、樂吃購！日本、唐吉訶德與各大官方品牌／藥妝來源。
+2024–2026 日本必買 **1,000 件** 精選商品，整理自 `@cosme` 大賞／殿堂賞、Threads、Dcard、PTT、樂吃購！日本、唐吉訶德與各大官方品牌／藥妝來源。
 
 ## 線上使用網址
 - https://p5zktxqzgq-ux.github.io/japan-must-buy/
