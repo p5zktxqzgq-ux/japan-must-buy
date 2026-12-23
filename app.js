@@ -426,7 +426,6 @@
     grid.innerHTML = shownItems.map((p) => {
       const cat = getCategory(p.category);
       const sub = getSubcategory(p.category, p.subcategory);
-      const tier = RATING_TIERS[p.rating] || RATING_TIERS[3];
       const favEntry = state.favorites[p.id];
       const fav = isFavorited(p.id);
       const bought = !!(favEntry && favEntry.bought);
@@ -454,9 +453,8 @@
           <div class="card-body">
             <h3 class="nm">${esc(p.name)}</h3>
             <div class="mt">${esc(p.brand)} · ${esc(sub.name)}</div>
-            <div class="stars-row" title="${esc(tier.desc)}">
+            <div class="stars-row" title="推薦指數 ${p.rating} / 5 顆星">
               ${starsHtml(p.rating)}
-              <span class="tier-text ${p.rating === 5 ? 't5' : ''}">${esc(tier.shortLabel)}</span>
               ${isThreadsViral(p) ? '<span class="threads-badge">Threads</span>' : ''}
             </div>
             <div class="prices">
@@ -635,7 +633,7 @@
           </div>
           <div class="stars-row">
             ${starsHtml(p.rating)}
-            <strong style="font-size:13px;">${p.rating} / 5 顆星（${esc(tier.label)}）</strong>
+            <strong style="font-size:13px;">${p.rating} / 5 顆星</strong>
           </div>
           <div class="detail-price-box">
             <span class="price-jpy num">${fmtJpy(unitPrice)}</span>
@@ -790,10 +788,9 @@
 
   function renderFormStars() {
     const wrap = document.getElementById('fStarPicker');
-    const tier = RATING_TIERS[ui.formRating] || RATING_TIERS[3];
     wrap.innerHTML = [1, 2, 3, 4, 5].map((n) => `
       <button type="button" class="star-pick-btn ${n <= ui.formRating ? 'active' : ''}" data-star="${n}" aria-label="${n} 顆星">★</button>
-    `).join('') + `<span style="font-size:12px;color:var(--muted);margin-left:6px;">${ui.formRating} / 5（${ui.formRating >= 5 ? '殿堂爆紅' : ui.formRating === 4 ? '高聲量熱推' : tier.shortLabel}）</span>`;
+    `).join('') + `<span style="font-size:12px;color:var(--muted);margin-left:6px;">${ui.formRating} / 5 顆星</span>`;
   }
 
   function updateFormTwdPreview() {
@@ -939,7 +936,7 @@
   document.getElementById('shareBtn').addEventListener('click', async () => {
     const shareData = {
       title: '日本必買購物清單',
-      text: '日本必買 1,000 件購物清單（含星等評鑑、Threads 爆推與日幣/台幣雙幣標價）',
+      text: '日本必買 1,500 件購物清單（含星等評鑑、Threads 爆推與日幣/台幣雙幣標價）',
       url: location.href,
     };
     if (navigator.share) {
