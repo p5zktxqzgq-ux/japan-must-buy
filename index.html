@@ -62,9 +62,9 @@
           <label for="ratingFilter">推薦指數（依聲量分級）</label>
           <select id="ratingFilter">
             <option value="all">全部星等</option>
-            <option value="5">★★★★★ 殿堂爆紅（5 顆星）</option>
-            <option value="4">★★★★ 以上（高聲量熱推）</option>
-            <option value="3">★★★ 口碑隱藏版（3 顆星）</option>
+            <option value="5">★★★★★（5 顆星）</option>
+            <option value="4">★★★★☆ 以上（4 顆星以上）</option>
+            <option value="3">★★★☆☆（3 顆星）</option>
           </select>
         </div>
       </div>
@@ -88,11 +88,6 @@
     </section>
 
     <div class="legend-row">
-      <div class="legend-items">
-        <span><span class="star-glyph">★★★★★</span> <strong>殿堂爆紅</strong>（全網霸榜）</span>
-        <span><span class="star-glyph">★★★★</span><span class="star-glyph empty">★</span> <strong>高聲量熱推</strong>（社群常客）</span>
-        <span><span class="star-glyph">★★★</span><span class="star-glyph empty">★★</span> <strong>口碑隱藏版</strong>（內行私藏）</span>
-      </div>
       <span class="num" id="resultCount"></span>
     </div>
 
@@ -279,6 +274,7 @@
   <script src="./data.js"></script>
   <script src="./data_extra.js"></script>
   <script src="./data_extra2.js"></script>
+  <script src="./data_extra3.js"></script>
   <script src="./art.js"></script>
   <script src="./app.js"></script>
 </body>
