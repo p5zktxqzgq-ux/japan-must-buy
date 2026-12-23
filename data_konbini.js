@@ -7,7 +7,7 @@
     "jpName": "セブンイレブン シュガーバターの木",
     "brand": "Sugar Butter Tree",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -29,7 +29,7 @@
     "jpName": "セブンカフェ スムージー",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_drinks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -51,7 +51,7 @@
     "jpName": "セブンイレブン きみだけのプリン",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -73,7 +73,7 @@
     "jpName": "蒙古タンメン中本 辛旨味噌",
     "brand": "7PREMIUM",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_hotfood",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -95,7 +95,7 @@
     "jpName": "イカ天 瀬戸内れもん味",
     "brand": "まるか食品",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -117,7 +117,7 @@
     "jpName": "セブンプレミアム じゃがいも スティック",
     "brand": "7PREMIUM",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -139,7 +139,7 @@
     "jpName": "バターステイツ クッキー",
     "brand": "Butter State's",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -161,7 +161,7 @@
     "jpName": "雪肌粋 ホワイト洗顔クリーム",
     "brand": "雪肌粹",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_beauty_life",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -183,7 +183,7 @@
     "jpName": "雪肌粋 パーフェクトBBクリーム",
     "brand": "雪肌粹",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_beauty_life",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -205,7 +205,7 @@
     "jpName": "パラドゥ ミニネイル",
     "brand": "ParaDo",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_beauty_life",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -227,7 +227,7 @@
     "jpName": "セブンプレミアム ワッフルコーン",
     "brand": "7PREMIUM",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -249,7 +249,7 @@
     "jpName": "セブンプレミアム まるで完熟白桃・巨峰",
     "brand": "7PREMIUM",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -271,7 +271,7 @@
     "jpName": "セブンカフェ カフェラテ",
     "brand": "7CAFE",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_drinks",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -293,7 +293,7 @@
     "jpName": "セブンプレミアムゴールド 金の食パン",
     "brand": "7PREMIUM GOLD",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_hotfood",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -315,7 +315,7 @@
     "jpName": "セブンイレブン ななチキ",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_hotfood",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -337,7 +337,7 @@
     "jpName": "ローソン からあげクン",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_hotfood",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -359,7 +359,7 @@
     "jpName": "ローソン Lチキ",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_hotfood",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -381,7 +381,7 @@
     "jpName": "ウチカフェ プレミアムロールケーキ",
     "brand": "Uchi Café",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_sweets",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -403,7 +403,7 @@
     "jpName": "ウチカフェ バスチー",
     "brand": "Uchi Café",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_sweets",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -425,7 +425,7 @@
     "jpName": "ウチカフェ どらもっち",
     "brand": "Uchi Café",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_sweets",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -447,7 +447,7 @@
     "jpName": "ウチカフェ カスタードシュー",
     "brand": "Uchi Café",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -469,7 +469,7 @@
     "jpName": "ローソン マチカフェ カフェラテ",
     "brand": "MACHI café",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_drinks",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -491,7 +491,7 @@
     "jpName": "&nd by rom&nd グラッシーボムティント",
     "brand": "&nd by rom&nd",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_beauty_life",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -513,7 +513,7 @@
     "jpName": "&nd by rom&nd メロウアイパレット",
     "brand": "&nd by rom&nd",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_beauty_life",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -535,7 +535,7 @@
     "jpName": "&nd by rom&nd グラッシードロップネイル",
     "brand": "&nd by rom&nd",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_beauty_life",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -557,7 +557,7 @@
     "jpName": "ローソン 生クリームパン",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_hotfood",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -579,7 +579,7 @@
     "jpName": "ローソン ウチカフェ 抹茶スイーツ",
     "brand": "Uchi Café",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -601,7 +601,7 @@
     "jpName": "ローソン チーズ おつまみ",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_drinks",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -623,7 +623,7 @@
     "jpName": "ナチュラルローソン 素焼きナッツ",
     "brand": "Natural LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -645,7 +645,7 @@
     "jpName": "ローソン ウチカフェ アイス",
     "brand": "Uchi Café",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -667,7 +667,7 @@
     "jpName": "ファミリーマート ファミチキ",
     "brand": "FamilyMart",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_hotfood",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -689,7 +689,7 @@
     "jpName": "ファミリーマート 極旨 黒豚まん",
     "brand": "FamilyMart",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_hotfood",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -711,7 +711,7 @@
     "jpName": "ファミリーマート スフレ・プリン",
     "brand": "Famima Sweets",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_sweets",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -733,7 +733,7 @@
     "jpName": "ファミリーマート たべる牧場ミルク",
     "brand": "Famimaru",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_sweets",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -755,7 +755,7 @@
     "jpName": "ファミマ カフェ フラッペ",
     "brand": "FAMIMA CAFÉ",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_drinks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -777,7 +777,7 @@
     "jpName": "ミルクの束縛 ミルクコーヒー",
     "brand": "FamilyMart",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_drinks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -799,7 +799,7 @@
     "jpName": "ファミリーマート ラインソックス",
     "brand": "Convenience Wear",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_beauty_life",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -821,7 +821,7 @@
     "jpName": "ファミリーマート 今治タオルハンカチ",
     "brand": "Convenience Wear",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_beauty_life",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -843,7 +843,7 @@
     "jpName": "hana by hince",
     "brand": "hana by hince",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_beauty_life",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -865,7 +865,7 @@
     "jpName": "ソポ sopo コスメ",
     "brand": "sopo",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_beauty_life",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -887,7 +887,7 @@
     "jpName": "ファミリーマート スパイシーチキン",
     "brand": "FamilyMart",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_hotfood",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -909,7 +909,7 @@
     "jpName": "ファミマル スナック",
     "brand": "Famimaru",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -931,7 +931,7 @@
     "jpName": "ファミリーマート 生ドーナツ",
     "brand": "Famima Bakery",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -953,7 +953,7 @@
     "jpName": "ファミマル のむヨーグルト",
     "brand": "Famimaru",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_drinks",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -975,7 +975,7 @@
     "jpName": "ファミリーマート アウターTシャツ",
     "brand": "Convenience Wear",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_beauty_life",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -997,7 +997,7 @@
     "jpName": "キレートレモン MUKUMI",
     "brand": "Pokka Sapporo",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_drinks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1019,7 +1019,7 @@
     "jpName": "キレートレモン",
     "brand": "Pokka Sapporo",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_drinks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1041,7 +1041,7 @@
     "jpName": "ヤクルト Y1000",
     "brand": "Yakult 養樂多",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_drinks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1063,7 +1063,7 @@
     "jpName": "オハヨー ブリュレ アイス",
     "brand": "OHAYO",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_sweets",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1085,7 +1085,7 @@
     "jpName": "オハヨー ジャージー牛乳プリン",
     "brand": "OHAYO",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_sweets",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1107,7 +1107,7 @@
     "jpName": "高千穂牧場 カフェ・オ・レ",
     "brand": "高千穗牧場",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_drinks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1129,7 +1129,7 @@
     "jpName": "サントリー 伊右衛門 特茶",
     "brand": "Suntory",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_drinks",
     "rating": 4,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1151,7 +1151,7 @@
     "jpName": "明治 プロビオヨーグルト R-1",
     "brand": "明治 Meiji",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_drinks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1173,7 +1173,7 @@
     "jpName": "ハーゲンダッツ クリスピーサンド",
     "brand": "Häagen-Dazs",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_hotfood",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1195,7 +1195,7 @@
     "jpName": "森永乳業 PARM パルム",
     "brand": "森永乳業",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -1217,7 +1217,7 @@
     "jpName": "森永乳業 ピノ pino",
     "brand": "森永乳業",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -1239,7 +1239,7 @@
     "jpName": "森永 焼プリン",
     "brand": "森永乳業",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -1261,7 +1261,7 @@
     "jpName": "サントリー ほろよい",
     "brand": "Suntory",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_drinks",
     "rating": 5,
     "yearTag": "2025–2026 超商爆推",
     "buzzSources": [
@@ -1283,7 +1283,7 @@
     "jpName": "檸檬堂 レモンサワー",
     "brand": "Coca-Cola",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_drinks",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
@@ -1305,7 +1305,7 @@
     "jpName": "C1000 ビタミンレモン",
     "brand": "House Wellness",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_drinks",
     "rating": 4,
     "yearTag": "超商經典必買",
     "buzzSources": [
