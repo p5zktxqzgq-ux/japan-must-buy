@@ -10626,7 +10626,7 @@
     "jpName": "総フォロワー100万のSucleが紐解く『2027年トレ",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10648,7 +10648,7 @@
     "jpName": "αZ世代女性が選ぶ2026年トレンド「αZ世代トレンド大",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10670,7 +10670,7 @@
     "jpName": "トレンドお届けメディアTrepo(トレポ)が選ぶ「202",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10692,7 +10692,7 @@
     "jpName": "トレンドお届けメディアTrepo(トレポ)が選ぶ「202",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10714,7 +10714,7 @@
     "jpName": "「冷凍食品トレンド大賞2026」大賞は『サイバー攻撃被害",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10736,7 +10736,7 @@
     "jpName": "「ダイエット中でも食べたいコンビニスイーツ」投票TOP3",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10758,7 +10758,7 @@
     "jpName": "東京駅発『バタースコッチバーガー』が全国へ！“背徳ご褒美",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_hotfood",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10780,7 +10780,7 @@
     "jpName": "山崎育三郎 主演ミュージカル『ファインディング・ネバーラ",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10802,7 +10802,7 @@
     "jpName": "【関連情報のご案内】特別展「円山応挙　リアルの先へ 空間",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10824,7 +10824,7 @@
     "jpName": "～富士山静岡交響楽団と贈る名曲＆歌謡祭～『阿佐ヶ谷姉妹ミ",
     "brand": "LAWSON",
     "category": "konbini",
-    "subcategory": "lawson",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10846,7 +10846,7 @@
     "jpName": "ファミリーマートは「居場所になるコンビニ」へ⽇⽴市役所店",
     "brand": "FamilyMart",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10868,7 +10868,7 @@
     "jpName": "風間俊介氏出演、庄司浩平氏共演の話題作とコラボ！12月2",
     "brand": "FamilyMart",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10890,7 +10890,7 @@
     "jpName": "「ファミマふるさと納税」人気お菓子「さくさくぱんだ」が回",
     "brand": "FamilyMart",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10912,7 +10912,7 @@
     "jpName": "テレビ埼玉共催のクリスマスマーケットが初登場！ところざわ",
     "brand": "FamilyMart",
     "category": "konbini",
-    "subcategory": "familymart",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10934,7 +10934,7 @@
     "jpName": "セブン‐イレブン限定のブラックサンダー2種類が新登場！「",
     "brand": "日本超商限定",
     "category": "konbini",
-    "subcategory": "konbini_all",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
