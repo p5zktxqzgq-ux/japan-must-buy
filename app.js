@@ -109,6 +109,7 @@
   }
 
   function saveState() {
+    allProductsCache = null;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       refreshBackupJson();
@@ -118,6 +119,7 @@
   }
 
   let state = loadState();
+  let allProductsCache = null;
 
   const PAGE_SIZE = 60;
 
@@ -127,7 +129,7 @@
     brand: 'all',
     rating: 'all',
     search: '',
-    scope: 'all', // all | threads | fav | unbought | bought
+    scope: 'all', // all | fav | unbought | bought
     sort: 'rating', // rating | category | brand | price_asc | price_desc
     visibleLimit: PAGE_SIZE,
     activeDrawerList: 'all', // 'all' or list.id
@@ -138,42 +140,17 @@
     filteredIds: [],
   };
 
-  function isThreadsViral(p) {
-    return Array.isArray(p.buzzSources) && p.buzzSources.some((s) => String(s).includes('Threads'));
-  }
-
-  function isIgXhs(p) {
-    return Array.isArray(p.buzzSources) && p.buzzSources.some((s) => {
-      const t = String(s);
-      return t.includes('IG') || t.includes('小紅書');
-    });
-  }
-
-  function isJpLocal(p) {
-    return Array.isArray(p.buzzSources) && p.buzzSources.some((s) => {
-      const t = String(s);
-      return t.includes('日本當地人推') || t.includes('LDK') || t.includes('LIPS') || t.includes('@cosme');
-    });
-  }
-
-  function sourceBadgeHtml(p) {
-    const arr = Array.isArray(p.buzzSources) ? p.buzzSources.map((s) => String(s)) : [];
-    if (arr.some((s) => s.includes('小紅書'))) return '<span class="src-badge xhs">小紅書</span>';
-    if (arr.some((s) => s.includes('IG'))) return '<span class="src-badge ig">IG</span>';
-    if (arr.some((s) => s.includes('Threads'))) return '<span class="threads-badge">Threads</span>';
-    if (arr.some((s) => s.includes('日本當地人推') || s.includes('LDK') || s.includes('LIPS'))) return '<span class="src-badge">日本在地</span>';
-    return '';
-  }
-
   // ===== Catalog helpers =====
   function getAllProducts() {
+    if (allProductsCache) return allProductsCache;
     const deleted = new Set(state.deletedIds);
     const merged = PRODUCTS.filter((p) => !deleted.has(p.id)).map((p) => {
       const ov = state.productOverrides[p.id];
       return ov ? { ...p, ...ov } : p;
     });
     const custom = state.customProducts.filter((p) => !deleted.has(p.id));
-    return [...merged, ...custom];
+    allProductsCache = [...merged, ...custom];
+    return allProductsCache;
   }
 
   function findProduct(id) {
@@ -183,9 +160,6 @@
   function matchesScope(p) {
     const fav = isFavorited(p.id);
     const bought = !!(state.favorites[p.id] && state.favorites[p.id].bought);
-    if (ui.scope === 'threads') return isThreadsViral(p);
-    if (ui.scope === 'ig_xhs') return isIgXhs(p);
-    if (ui.scope === 'jp_local') return isJpLocal(p);
     if (ui.scope === 'fav') return fav;
     if (ui.scope === 'unbought') return fav && !bought;
     if (ui.scope === 'bought') return fav && bought;
@@ -220,7 +194,6 @@
           sub.name,
           p.whereToBuy,
           p.description,
-          (p.buzzSources || []).join(' '),
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -469,7 +442,6 @@
           ${heartSvg(fav)}
         </button>
         <div class="pic">
-          ${p.yearTag ? `<span class="year-badge">${esc(p.yearTag)}</span>` : ''}
           ${p.productUrl
             ? `<a class="pic-link" href="${esc(p.productUrl)}" target="_blank" rel="noopener noreferrer" title="前往商品網站：${esc(p.name)}" aria-label="前往 ${esc(p.name)} 商品網站">${window.renderProductArt(p)}<span class="pic-ext-badge" aria-hidden="true">網站 ↗</span></a>`
             : `<button type="button" class="card-body-btn" style="height:100%;" data-action="detail" data-id="${esc(p.id)}" aria-label="檢視 ${esc(p.name)} 詳情">${window.renderProductArt(p)}</button>`}
@@ -480,7 +452,6 @@
             <div class="mt">${esc(p.brand)} · ${esc(sub.name)}</div>
             <div class="stars-row" title="推薦指數 ${p.rating} / 5 顆星">
               ${starsHtml(p.rating)}
-              ${sourceBadgeHtml(p)}
             </div>
             <div class="prices">
               <span class="price-jpy num">${fmtJpy(unitPrice)}</span>
@@ -505,6 +476,7 @@
       const remain = items.length - shownItems.length;
       loadInfo.textContent = `目前已顯示 ${shownItems.length} / ${items.length} 件商品（尚有 ${remain} 件）`;
       loadBtn.textContent = `載入更多 (+${Math.min(PAGE_SIZE, remain)})`;
+      document.getElementById('showAllBtn').hidden = remain > 300;
       loadBar.hidden = false;
     } else {
       loadBar.hidden = true;
@@ -654,7 +626,6 @@
         <div>
           <div class="detail-meta-tags">
             <span class="tag-chip">${esc(cat.name)} › ${esc(sub.name)}</span>
-            ${p.yearTag ? `<span class="tag-chip accent">${esc(p.yearTag)}</span>` : ''}
           </div>
           <div class="stars-row">
             ${starsHtml(p.rating)}
@@ -666,7 +637,6 @@
           </div>
           <div class="detail-link-row">
             ${p.productUrl ? `<a class="detail-ext-btn" href="${esc(p.productUrl)}" target="_blank" rel="noopener noreferrer">前往商品網站 ↗</a>` : ''}
-            <a class="detail-threads-btn" href="https://www.threads.net/search?q=${encodeURIComponent(p.brand + ' ' + p.name)}" target="_blank" rel="noopener noreferrer">去 Threads 搜評價 ↗</a>
           </div>
           ${p.variants && p.variants.length ? `
             <div class="variant-section">
@@ -680,14 +650,6 @@
               </div>
             </div>
           ` : ''}
-          <div class="buzz-box">
-            <div><strong>聲量分級說明：</strong>${esc(p.buzzReason || tier.desc)}</div>
-            ${p.buzzSources && p.buzzSources.length ? `
-              <div class="buzz-sources">
-                ${p.buzzSources.map((s) => `<span class="buzz-source">${esc(s)}</span>`).join('')}
-              </div>
-            ` : ''}
-          </div>
           <p class="detail-desc">${esc(p.description || '')}</p>
           <p class="detail-store"><strong>建議購買通路：</strong>${esc(p.whereToBuy)}</p>
 
@@ -884,10 +846,14 @@
     renderAll();
   });
 
+  let searchTimer = null;
   document.getElementById('searchInput').addEventListener('input', (e) => {
     ui.search = e.target.value;
     ui.visibleLimit = PAGE_SIZE;
-    renderGrid();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      renderGrid();
+    }, 120);
   });
 
   document.getElementById('brandFilter').addEventListener('change', (e) => {
@@ -961,7 +927,7 @@
   document.getElementById('shareBtn').addEventListener('click', async () => {
     const shareData = {
       title: '日本必買購物清單',
-      text: '日本必買 3,060 件購物清單（含便利商店大推、Threads／IG／小紅書／日本在地推薦與雙幣標價）',
+      text: '日本必買 10,000 件購物清單（含便利商店大推、兩層分類子目錄與雙幣標價）',
       url: location.href,
     };
     if (navigator.share) {
@@ -1292,6 +1258,7 @@
       if (!parsed || typeof parsed !== 'object') throw new Error('格式錯誤');
       localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       state = loadState();
+      allProductsCache = null;
       rateInput.value = String(state.rate);
       renderAll();
       showToast('已套用匯入資料');
@@ -1304,6 +1271,7 @@
     if (!window.confirm('確定要清除所有收藏、自訂清單與修改嗎？')) return;
     localStorage.removeItem(STORAGE_KEY);
     state = defaultState();
+    allProductsCache = null;
     rateInput.value = String(state.rate);
     ui.activeDrawerList = 'all';
     renderAll();
