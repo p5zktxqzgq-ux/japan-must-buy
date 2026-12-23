@@ -10676,7 +10676,7 @@
     "jpName": "店内オーブンで焼き上げるフォカッチャが『セブンカフェ ベ",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_drinks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10698,7 +10698,7 @@
     "jpName": "【長野県・山梨県限定】もち麦や信州産きのこを味わう全6品",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10720,7 +10720,7 @@
     "jpName": "【埼玉県・千葉県・東京都・神奈川県限定】各エリア全5品が",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10742,7 +10742,7 @@
     "jpName": "【九州エリア限定】『食育×地域　応援フェア』を11月10",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10764,7 +10764,7 @@
     "jpName": "【茨城県・栃木県・群馬県限定】上州麦豚や笠間栗などを活用",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10786,7 +10786,7 @@
     "jpName": "サックリ・しっとり食感を楽しむ「お店で焼いた アールグレ",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10808,7 +10808,7 @@
     "jpName": "『「旨い」が「幸せ」になる 大正浪漫フェア』を開催「どこ",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10830,7 +10830,7 @@
     "jpName": "【広島県限定】ご当地グルメや地元食材による「ええじゃろ！",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10852,7 +10852,7 @@
     "jpName": "“外はカリッ＆中はもちもち”新感覚の食感が楽しめる！「お",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10874,7 +10874,7 @@
     "jpName": "おいも好き必見！全国から31店舗・約200種類のおいもグ",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10896,7 +10896,7 @@
     "jpName": "累計販売数約590万個(※)突破の人気菓子がカップアイス",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10918,7 +10918,7 @@
     "jpName": "ブランドアンバサダー ENHYPEN NI-KIによるベ",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10940,7 +10940,7 @@
     "jpName": "SNSで話題の“溶けない”新感覚アイス「ベロベロバー」2",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
