@@ -39,13 +39,22 @@
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.2-4.6-9.5-9C.7 8.4 2.7 4.5 6.8 4.5c2.2 0 3.9 1.1 5.2 2.9 1.3-1.8 3-2.9 5.2-2.9 4.1 0 6.1 3.9 4.3 7.5-2.3 4.4-9.5 9-9.5 9z"/></svg>';
   }
 
+  const CAT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+  const SUB_MAP = {};
+  CATEGORIES.forEach((c) => {
+    SUB_MAP[c.id] = Object.fromEntries(c.subcategories.map((s) => [s.id, s]));
+  });
+  const LEGACY_KONBINI_SUBS = new Set(['seven', 'lawson', 'familymart', 'konbini_all']);
+
   function getCategory(catId) {
-    return CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
+    return CAT_MAP[catId] || CATEGORIES[0];
   }
 
   function getSubcategory(catId, subId) {
+    const map = SUB_MAP[catId];
+    if (map && map[subId]) return map[subId];
     const cat = getCategory(catId);
-    return cat.subcategories.find((s) => s.id === subId) || cat.subcategories[0];
+    return cat.subcategories[0];
   }
 
   function getListById(id) {
@@ -141,14 +150,24 @@
   };
 
   // ===== Catalog helpers =====
+  function normalizeProduct(p) {
+    const cat = p.category;
+    const sub = (cat === 'konbini' && LEGACY_KONBINI_SUBS.has(p.subcategory)) ? 'kb_snacks' : p.subcategory;
+    const catObj = getCategory(cat);
+    const subObj = getSubcategory(cat, sub);
+    const out = (sub !== p.subcategory) ? { ...p, subcategory: sub } : p;
+    out._q = [out.name, out.jpName, out.brand, catObj.name, subObj.name, out.whereToBuy, out.description].join(' ').toLowerCase();
+    return out;
+  }
+
   function getAllProducts() {
     if (allProductsCache) return allProductsCache;
     const deleted = new Set(state.deletedIds);
     const merged = PRODUCTS.filter((p) => !deleted.has(p.id)).map((p) => {
       const ov = state.productOverrides[p.id];
-      return ov ? { ...p, ...ov } : p;
+      return normalizeProduct(ov ? { ...p, ...ov } : p);
     });
-    const custom = state.customProducts.filter((p) => !deleted.has(p.id));
+    const custom = state.customProducts.filter((p) => !deleted.has(p.id)).map(normalizeProduct);
     allProductsCache = [...merged, ...custom];
     return allProductsCache;
   }
@@ -184,20 +203,7 @@
           return false;
         }
       }
-      if (q) {
-        const cat = getCategory(p.category);
-        const sub = getSubcategory(p.category, p.subcategory);
-        const hay = [
-          p.name,
-          p.jpName,
-          p.brand,
-          cat.name,
-          sub.name,
-          p.whereToBuy,
-          p.description,
-        ].join(' ').toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && !(p._q && p._q.includes(q))) return false;
       return true;
     });
 
@@ -928,7 +934,7 @@
   document.getElementById('shareBtn').addEventListener('click', async () => {
     const shareData = {
       title: '日本必買購物清單',
-      text: '日本必買 10,066 件購物清單（含朋友推薦、便利商店大推、分類子目錄與雙幣標價）',
+      text: '日本必買 20,066 件購物清單（含便利商店推薦、朋友推薦、分類子目錄與雙幣標價）',
       url: location.href,
     };
     if (navigator.share) {
