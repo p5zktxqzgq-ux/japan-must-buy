@@ -160,6 +160,7 @@
   function matchesScope(p) {
     const fav = isFavorited(p.id);
     const bought = !!(state.favorites[p.id] && state.favorites[p.id].bought);
+    if (ui.scope === 'friend') return !!p.friendPick;
     if (ui.scope === 'fav') return fav;
     if (ui.scope === 'unbought') return fav && !bought;
     if (ui.scope === 'bought') return fav && bought;
@@ -927,7 +928,7 @@
   document.getElementById('shareBtn').addEventListener('click', async () => {
     const shareData = {
       title: '日本必買購物清單',
-      text: '日本必買 10,000 件購物清單（含便利商店大推、兩層分類子目錄與雙幣標價）',
+      text: '日本必買 10,066 件購物清單（含朋友推薦、便利商店大推、分類子目錄與雙幣標價）',
       url: location.href,
     };
     if (navigator.share) {
