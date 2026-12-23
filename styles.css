@@ -393,24 +393,12 @@ main.container {
 .legend-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 12px;
   font-size: 12.5px;
   color: var(--muted);
-}
-
-.legend-items {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.legend-items strong {
-  color: var(--ink);
-  font-weight: 500;
 }
 
 .star-glyph {
@@ -646,19 +634,6 @@ main.container {
   font-size: 13px;
   line-height: 1;
   letter-spacing: -0.02em;
-}
-
-.tier-text {
-  font-size: 11px;
-  color: var(--muted);
-  padding: 0 5px;
-  border-radius: 3px;
-  background: var(--surface-soft);
-}
-
-.tier-text.t5 {
-  color: #8f5c11;
-  background: #f8eed9;
 }
 
 .prices {
