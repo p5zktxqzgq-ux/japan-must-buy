@@ -7,7 +7,7 @@
     "jpName": "発売50周年を迎える「日清のどん兵衛」がまさかのアイスに",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -29,7 +29,7 @@
     "jpName": "【イベント事後レポート】セブン‐イレブンが“夜のごほうび",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10578,7 +10578,7 @@
     "jpName": "Cycle.me×@cosme+共同開発！@cosme会",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10600,7 +10600,7 @@
     "jpName": "ドットミーが「Tokyo Beauty Week 202",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10622,7 +10622,7 @@
     "jpName": "セブン-イレブンから濃厚な抹茶やチョコレートのアイスが新",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10644,7 +10644,7 @@
     "jpName": "2027年の福は、セブン-イレブンで始まる！7つの福が大",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10666,7 +10666,7 @@
     "jpName": "山梨の銘菓『桔梗信玄餅』の味わいを表現！「ワッフルコーン",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_sweets",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10688,7 +10688,7 @@
     "jpName": "東京メガイルミ2026‐2027「MEGA FINAL新",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10710,7 +10710,7 @@
     "jpName": "平成を彩ったナルミヤキャラクターズがHappyくじに登場",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10732,7 +10732,7 @@
     "jpName": "「じゃがりこ」×「ピザポテト」2つのロングセラーブランド",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_hotfood",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10754,7 +10754,7 @@
     "jpName": "ウィング高輪・久里浜にてクリスマスイベントを開催！",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10776,7 +10776,7 @@
     "jpName": "【東京ミッドタウン日比谷のクリスマス】クリスマス気分を盛",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10798,7 +10798,7 @@
     "jpName": "【祝35周年】11月22日は東京ばな奈のお誕生日！ばな奈",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10820,7 +10820,7 @@
     "jpName": "平野紗季子のポッドキャスト『味な副音声』の世界を体現する",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10842,7 +10842,7 @@
     "jpName": "たまごっち30周年記念！「たまごっち」フェア開催コラボ商",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10864,7 +10864,7 @@
     "jpName": "たまごっち30周年を記念したコラボ商品が登場！「チロルチ",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
@@ -10886,7 +10886,7 @@
     "jpName": "【セブン‐イレブン限定】いつものお店でちょっとしたお礼や",
     "brand": "7-ELEVEN",
     "category": "konbini",
-    "subcategory": "seven",
+    "subcategory": "kb_snacks",
     "rating": 4,
     "yearTag": "2025–2026 IG・超商話題",
     "buzzSources": [
