@@ -135,6 +135,7 @@
   const ui = {
     category: 'all',
     subcategory: 'all',
+    detailcat: 'all',
     brand: 'all',
     rating: 'all',
     search: '',
@@ -156,7 +157,12 @@
     const catObj = getCategory(cat);
     const subObj = getSubcategory(cat, sub);
     const out = (sub !== p.subcategory) ? { ...p, subcategory: sub } : p;
-    out._q = [out.name, out.jpName, out.brand, catObj.name, subObj.name, out.whereToBuy, out.description].join(' ').toLowerCase();
+    const tx = window.JAPAN_TAXONOMY;
+    const detailId = tx ? tx.classify(out) : '';
+    const detailObj = (tx && detailId) ? tx.getDetailObj(cat, sub, detailId) : null;
+    out._detail = detailId;
+    out._detailName = detailObj ? detailObj.name : '';
+    out._q = [out.name, out.jpName, out.brand, catObj.name, subObj.name, out._detailName, out.whereToBuy, out.description].join(' ').toLowerCase();
     return out;
   }
 
@@ -192,6 +198,7 @@
       if (!matchesScope(p)) return false;
       if (ui.category !== 'all' && p.category !== ui.category) return false;
       if (ui.subcategory !== 'all' && p.subcategory !== ui.subcategory) return false;
+      if (ui.detailcat !== 'all' && p._detail !== ui.detailcat) return false;
       if (ui.brand !== 'all' && p.brand !== ui.brand) return false;
       if (ui.rating !== 'all') {
         const minR = Number(ui.rating);
@@ -352,6 +359,7 @@
     const all = getAllProducts().filter(matchesScope);
     const primaryEl = document.getElementById('primaryCats');
     const subWrap = document.getElementById('subcatBar');
+    const detailWrap = document.getElementById('detailcatBar');
 
     const catCounts = {};
     all.forEach((p) => { catCounts[p.category] = (catCounts[p.category] || 0) + 1; });
@@ -365,6 +373,8 @@
     if (ui.category === 'all') {
       subWrap.hidden = true;
       subWrap.innerHTML = '';
+      detailWrap.hidden = true;
+      detailWrap.innerHTML = '';
     } else {
       const cat = getCategory(ui.category);
       const inCat = all.filter((p) => p.category === cat.id);
@@ -378,6 +388,32 @@
       });
       subWrap.innerHTML = subHtml;
       subWrap.hidden = false;
+
+      const tx = window.JAPAN_TAXONOMY;
+      const details = (ui.subcategory !== 'all' && tx) ? tx.getDetailList(cat.id, ui.subcategory) : [];
+      if (ui.subcategory === 'all' || !details.length) {
+        detailWrap.hidden = true;
+        detailWrap.innerHTML = '';
+      } else {
+        const subObj = getSubcategory(cat.id, ui.subcategory);
+        const inSub = inCat.filter((p) => p.subcategory === ui.subcategory);
+        const detCounts = {};
+        inSub.forEach((p) => { if (p._detail) detCounts[p._detail] = (detCounts[p._detail] || 0) + 1; });
+
+        if (ui.detailcat !== 'all' && !detCounts[ui.detailcat]) {
+          ui.detailcat = 'all';
+        }
+
+        let detHtml = `<span class="detailcat-label">${esc(subObj.name)}細目：</span>`;
+        detHtml += `<button type="button" class="detail-pill ${ui.detailcat === 'all' ? 'active' : ''}" data-detail="all">全部 <span class="pill-num num">${inSub.length}</span></button>`;
+        details.forEach((d) => {
+          const cnt = detCounts[d.id] || 0;
+          if (cnt === 0) return;
+          detHtml += `<button type="button" class="detail-pill ${ui.detailcat === d.id ? 'active' : ''}" data-detail="${esc(d.id)}">${esc(d.name)} <span class="pill-num num">${cnt}</span></button>`;
+        });
+        detailWrap.innerHTML = detHtml;
+        detailWrap.hidden = false;
+      }
     }
   }
 
@@ -387,6 +423,7 @@
       if (!matchesScope(p)) return false;
       if (ui.category !== 'all' && p.category !== ui.category) return false;
       if (ui.subcategory !== 'all' && p.subcategory !== ui.subcategory) return false;
+      if (ui.detailcat !== 'all' && p._detail !== ui.detailcat) return false;
       return true;
     });
     const counts = {};
@@ -469,7 +506,7 @@
                 ? (fav && selectedVar
                     ? `<span class="selected-var">已選：${esc(selectedVar)}</span>`
                     : `<span class="go">${p.variants.length} 款可選，點看詳情</span>`)
-                : `<span class="mt" style="font-size:11.5px;">${esc(cat.name)} › ${esc(sub.name)}</span>`}
+                : `<span class="mt" style="font-size:11.5px;">${esc(sub.name)}${p._detailName ? ` › ${esc(p._detailName)}` : ''}</span>`}
               ${fav
                 ? `<div class="list-chip-row">${listNames.slice(0, 2).map((n) => `<span class="mini-list-chip ${bought ? 'bought' : ''}">${bought ? '✓ ' : '♥ '}${esc(n)}</span>`).join('')}${listNames.length > 2 ? `<span class="mini-list-chip">+${listNames.length - 2}</span>` : ''}</div>`
                 : ''}
@@ -632,7 +669,7 @@
           : window.renderProductArt(p)}</div>
         <div>
           <div class="detail-meta-tags">
-            <span class="tag-chip">${esc(cat.name)} › ${esc(sub.name)}</span>
+            <span class="tag-chip">${esc(cat.name)} › ${esc(sub.name)}${p._detailName ? ` › ${esc(p._detailName)}` : ''}</span>
           </div>
           <div class="stars-row">
             ${starsHtml(p.rating)}
@@ -841,6 +878,7 @@
     if (!btn) return;
     ui.category = btn.dataset.cat;
     ui.subcategory = 'all';
+    ui.detailcat = 'all';
     ui.visibleLimit = PAGE_SIZE;
     renderAll();
   });
@@ -849,6 +887,15 @@
     const btn = e.target.closest('[data-sub]');
     if (!btn) return;
     ui.subcategory = btn.dataset.sub;
+    ui.detailcat = 'all';
+    ui.visibleLimit = PAGE_SIZE;
+    renderAll();
+  });
+
+  document.getElementById('detailcatBar').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-detail]');
+    if (!btn) return;
+    ui.detailcat = btn.dataset.detail;
     ui.visibleLimit = PAGE_SIZE;
     renderAll();
   });
@@ -906,6 +953,7 @@
   document.getElementById('resetFiltersBtn').addEventListener('click', () => {
     ui.category = 'all';
     ui.subcategory = 'all';
+    ui.detailcat = 'all';
     ui.brand = 'all';
     ui.rating = 'all';
     ui.search = '';
