@@ -982,7 +982,7 @@
   document.getElementById('shareBtn').addEventListener('click', async () => {
     const shareData = {
       title: '日本必買購物清單',
-      text: '日本必買 20,266 件購物清單（含便利商店推薦、朋友推薦、分類子目錄與雙幣標價）',
+      text: '日本必買 25,165 件購物清單（含便利商店推薦、朋友推薦、分類子目錄與雙幣標價）',
       url: location.href,
     };
     if (navigator.share) {
